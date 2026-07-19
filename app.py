@@ -46,6 +46,18 @@ def info():
     )
 
 
+@app.route("/multiply/<int:a>/<int:b>")
+def multiply(a, b):
+    """Умножение двух чисел"""
+    return jsonify(result=a * b), 200
+
+
+@app.route("/divide/<int:a>/<int:b>")
+def divide(a, b):
+    """Деление двух чисел"""
+    return jsonify(result=a / b), 200
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
