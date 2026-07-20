@@ -3,9 +3,11 @@ import platform
 import getpass
 from datetime import datetime, timezone
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, abort
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
 
 
 def get_container_id():
@@ -46,13 +48,13 @@ def info():
     )
 
 
-@app.route("/multiply/<int:a>/<int:b>")
+@app.route("/multiply/<int:a>/<int:b>", strict_slashes=False)
 def multiply(a, b):
     """Умножение двух чисел"""
     return jsonify(result=a * b), 200
 
 
-@app.route("/divide/<int:a>/<int:b>")
+@app.route("/divide/<int:a>/<int:b>", strict_slashes=False)
 def divide(a, b):
     """Деление двух чисел"""
     return jsonify(result=a / b), 200

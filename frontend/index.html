@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Test App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Georgia, 'Times New Roman', serif;
+            background: #f5f0eb;
+            color: #3d3429;
+            min-height: 100vh;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(135deg, rgba(245, 240, 235, 0.84) 0%, rgba(245, 240, 235, 0.68) 100%),
+                url('images/b028887d846611f19656ce6c072eca41.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+
+        .page-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #2c2419;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header .divider {
+            width: 60px;
+            height: 2px;
+            background: #b89f82;
+            margin: 1rem auto;
+            border-radius: 1px;
+        }
+
+        .page-header .subtitle {
+            font-size: 0.95rem;
+            color: #8a7b6b;
+            font-weight: 300;
+            letter-spacing: 0.04em;
+        }
+
+        /* Blocks */
+        .blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .block {
+            background: #ffffff;
+            border: 1px solid #e2d9cf;
+            border-radius: 14px;
+            padding: 1.5rem 1.75rem;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .block:hover {
+            box-shadow: 0 4px 20px rgba(60, 45, 25, 0.06);
+            border-color: #d4c4b0;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .block-info {
+            flex: 1;
+        }
+
+        .block-path {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #2c2419;
+            margin-bottom: 0.2rem;
+        }
+
+        .block-desc {
+            font-size: 0.82rem;
+            color: #9a8b7b;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .check-btn {
+            padding: 0.55rem 1.4rem;
+            border: 1px solid #b89f82;
+            border-radius: 8px;
+            background: transparent;
+            color: #6b5b4a;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .check-btn:hover {
+            background: #2c2419;
+            border-color: #2c2419;
+            color: #f5f0eb;
+        }
+
+        .check-btn:active {
+            transform: scale(0.97);
+        }
+
+        .check-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .check-btn:disabled:hover {
+            background: transparent;
+            border-color: #b89f82;
+            color: #6b5b4a;
+        }
+
+        /* Result */
+        .result-area {
+            background: #faf7f4;
+            border: 1px solid #eae3da;
+            border-radius: 10px;
+            padding: 1.2rem;
+            min-height: 70px;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: #3d3429;
+            line-height: 1.6;
+            transition: border-color 0.3s ease;
+        }
+
+        .result-area.has-result {
+            border-color: #c9b89a;
+        }
+
+        .result-area .loading {
+            color: #b8a894;
+            text-align: center;
+            padding: 1.2rem;
+            font-style: italic;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .result-area .error {
+            color: #a0522d;
+            text-align: center;
+            padding: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .result-area .placeholder {
+            color: #c4b8a8;
+            text-align: center;
+            padding: 1.2rem;
+            font-style: italic;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2d9cf;
+        }
+
+        .timestamp {
+            font-size: 0.78rem;
+            color: #b8a894;
+            letter-spacing: 0.03em;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header class="page-header">
+            <h1>Python Test App</h1>
+            <div class="divider"></div>
+            <p class="subtitle">Проверка эндпоинтов API</p>
+        </header>
+
+        <!-- Blocks -->
+        <div class="blocks">
+            <!-- / -->
+            <div class="block">
+                <div class="block-header">
+                    <div class="block-info">
+                        <div class="block-path">/</div>
+                        <div class="block-desc">Общая информация о приложении</div>
+                    </div>
+                    <button class="check-btn" onclick="checkEndpoint('/', this)">Проверить</button>
+                </div>
+                <div class="result-area">
+                    <p class="placeholder">Нажмите «Проверить»</p>
+                </div>
+            </div>
+
+            <!-- /health -->
+            <div class="block">
+                <div class="block-header">
+                    <div class="block-info">
+                        <div class="block-path">/health</div>
+                        <div class="block-desc">Проверка работоспособности</div>
+                    </div>
+                    <button class="check-btn" onclick="checkEndpoint('/health', this)">Проверить</button>
+                </div>
+                <div class="result-area">
+                    <p class="placeholder">Нажмите «Проверить»</p>
+                </div>
+            </div>
+
+            <!-- /info -->
+            <div class="block">
+                <div class="block-header">
+                    <div class="block-info">
+                        <div class="block-path">/info</div>
+                        <div class="block-desc">Версия Python, платформа, архитектура</div>
+                    </div>
+                    <button class="check-btn" onclick="checkEndpoint('/info', this)">Проверить</button>
+                </div>
+                <div class="result-area">
+                    <p class="placeholder">Нажмите «Проверить»</p>
+                </div>
+            </div>
+
+            <!-- /multiply/6/7 -->
+            <div class="block">
+                <div class="block-header">
+                    <div class="block-info">
+                        <div class="block-path">/multiply/6/7</div>
+                        <div class="block-desc">Умножение двух чисел</div>
+                    </div>
+                    <button class="check-btn" onclick="checkEndpoint('/multiply/6/7', this)">Проверить</button>
+                </div>
+                <div class="result-area">
+                    <p class="placeholder">Нажмите «Проверить»</p>
+                </div>
+            </div>
+
+            <!-- /divide/10/2 -->
+            <div class="block">
+                <div class="block-header">
+                    <div class="block-info">
+                        <div class="block-path">/divide/10/2</div>
+                        <div class="block-desc">Деление двух чисел</div>
+                    </div>
+                    <button class="check-btn" onclick="checkEndpoint('/divide/10/2', this)">Проверить</button>
+                </div>
+                <div class="result-area">
+                    <p class="placeholder">Нажмите «Проверить»</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+            <p class="timestamp" id="timestamp"></p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = `${window.location.origin}/api`;
+
+        async function fetchJSON(url) {
+            try {
+                const res = await fetch(url);
+                return { data: await res.json(), error: null };
+            } catch (err) {
+                return { data: null, error: err.message };
+            }
+        }
+
+        async function checkEndpoint(path, btn) {
+            const block = btn.closest('.block');
+            const resultArea = block.querySelector('.result-area');
+            const timestampEl = document.getElementById('timestamp');
+
+            btn.disabled = true;
+            btn.textContent = '...';
+            resultArea.innerHTML = '<p class="loading">Загрузка...</p>';
+            resultArea.classList.remove('has-result');
+
+            const result = await fetchJSON(`${API_BASE}${path}`);
+
+            if (result.error) {
+                resultArea.innerHTML = `<p class="error">Ошибка: ${result.error}</p>`;
+            } else {
+                resultArea.textContent = JSON.stringify(result.data, null, 2);
+                resultArea.classList.add('has-result');
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Проверить';
+
+            const now = new Date();
+            timestampEl.textContent = `Обновлено: ${now.toLocaleString('ru-RU')}`;
+        }
+    </script>
+</body>
+</html>
