@@ -23,7 +23,23 @@
 
 ## Быстрый старт
 
-См. [DOCKER_INSTRUCTION.md](DOCKER_INSTRUCTION.md).
+### Запуск контейнеров
+
+```bash
+# Запуск (образы скачаются с Docker Hub)
+docker-compose up -d
+
+# Проверка
+docker-compose ps
+
+# Остановка
+docker-compose down
+```
+
+Фронтенд: [http://localhost](http://localhost)
+Бэкенд API: [http://localhost:5000](http://localhost:5000)
+
+Подробная инструкция: [DOCKER_INSTRUCTION.md](DOCKER_INSTRUCTION.md).
 
 ## Структура
 
