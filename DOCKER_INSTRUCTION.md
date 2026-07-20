@@ -2,14 +2,14 @@
 
 ## Docker Compose (рекомендуется)
 
-Запуск Flask бэкенда и Nginx фронтенда одной командой:
+Готовые образы загружаются с Docker Hub:
 
 ```bash
 # Запуск
-docker-compose up --build
+docker-compose up
 
 # Запуск в фоновом режиме
-docker-compose up --build -d
+docker-compose up -d
 
 # Остановка
 docker-compose down
@@ -17,6 +17,21 @@ docker-compose down
 
 Фронтенд доступен по адресу: [http://localhost:80](http://localhost:80)
 Бэкенд API доступен по адресу: [http://localhost:5000](http://localhost:5000)
+
+## Образы на Docker Hub
+
+| Образ | Реестр |
+|---|---|
+| `elenabel/python-test-app:latest` | [Docker Hub](https://hub.docker.com/r/elenabel/python-test-app) |
+| `elenabel/python-test-frontend:latest` | [Docker Hub](https://hub.docker.com/r/elenabel/python-test-frontend) |
+
+```bash
+# Поиск образов
+docker search elenabel
+
+# Проверка доступных образов
+docker images elenabel
+```
 
 ## Сборка образа (отдельно)
 

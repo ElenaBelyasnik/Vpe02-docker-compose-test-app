@@ -44,3 +44,13 @@
 - Обновлён `DOCKER_INSTRUCTION.md` — обновлено описание тестирования фронтенда.
 
 **Статус:** ✅ Обновление завершено.
+
+## 20.07.2026 — Публикация образов в Docker Hub
+
+- Образы Flask-бэкенда и Nginx-фронтенда размещены на Docker Hub.
+- `elenabel/python-test-app:latest` — Flask-бэкенд
+- `elenabel/python-test-frontend:latest` — Nginx-фронтенд
+- `docker-compose.yml` обновлён — вместо `build` используется `image` из Docker Hub.
+- Обновлён `DOCKER_INSTRUCTION.md` — добавлена секция с готовыми образами.
+
+**Статус:** ✅ Публикация завершена.

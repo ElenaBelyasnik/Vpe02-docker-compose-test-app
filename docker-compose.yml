@@ -1,8 +1,6 @@
 services:
   flask:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: elenabel/python-test-app:latest
     container_name: flask-app
     ports:
       - "5000:5000"
@@ -11,9 +9,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
+    image: elenabel/python-test-frontend:latest
     container_name: frontend-app
     ports:
       - "80:80"
