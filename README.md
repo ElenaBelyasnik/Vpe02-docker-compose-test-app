@@ -41,6 +41,15 @@ docker-compose down
 
 Подробная инструкция: [DOCKER_INSTRUCTION.md](DOCKER_INSTRUCTION.md).
 
+## Запуск на другом компьютере
+
+1. Установите **Docker Desktop** с https://www.docker.com/products/docker-desktop/
+2. Создайте файл `docker-compose.yml` (см. [DOCKER_INSTRUCTION.md](DOCKER_INSTRUCTION.md))
+3. Выполните: `docker-compose up -d`
+4. Откройте http://localhost
+
+Ничего больше настраивать не нужно — образы уже загружены на Docker Hub.
+
 ## Структура
 
 | Файл | Назначение |

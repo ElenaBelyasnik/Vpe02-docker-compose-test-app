@@ -36,7 +36,63 @@ docker-compose down
 Фронтенд доступен по адресу: [http://localhost:80](http://localhost:80)
 Бэкенд API доступен по адресу: [http://localhost:5000](http://localhost:5000)
 
-## Образы на Docker Hub
+## Запуск на другом компьютере
+
+### Шаг 1: Установите Docker Desktop
+
+Скачайте и установите Docker Desktop:
+- https://www.docker.com/products/docker-desktop/
+
+### Шаг 2: Создайте файл docker-compose.yml
+
+Создайте файл `docker-compose.yml` в пустой папке со следующим содержимым:
+
+```yaml
+services:
+  flask:
+    image: elenabel/python-test-app:latest
+    container_name: flask-app
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+
+  frontend:
+    image: elenabel/python-test-frontend:latest
+    container_name: frontend-app
+    ports:
+      - "80:80"
+    depends_on:
+      - flask
+    restart: unless-stopped
+```
+
+### Шаг 3: Запустите приложение
+
+```bash
+# Запуск (образы скачаются с Docker Hub автоматически)
+docker-compose up -d
+
+# Проверка
+docker-compose ps
+
+# Логи
+docker-compose logs -f
+```
+
+### Шаг 4: Откройте в браузере
+
+- Фронтенд: [http://localhost](http://localhost)
+- Бэкенд API: [http://localhost:5000](http://localhost:5000)
+
+### Шаг 5: Остановка
+
+```bash
+docker-compose down
+```
+
+**Всё! Ничего больше настраивать не нужно.**
 
 | Образ | Реестр |
 |---|---|
