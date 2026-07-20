@@ -26,11 +26,57 @@ docker-compose down
 | `elenabel/python-test-frontend:latest` | [Docker Hub](https://hub.docker.com/r/elenabel/python-test-frontend) |
 
 ```bash
+```bash
 # Поиск образов
 docker search elenabel
 
 # Проверка доступных образов
 docker images elenabel
+```
+
+## Пуш образов в Docker Hub
+
+### Шаг 1: Проверьте, что образы собраны локально
+
+```bash
+docker images
+```
+
+Вы должны увидеть `vpe02-flask:latest` и `vpe02-frontend:latest`.
+
+### Шаг 2: Пометьте образы тегом Docker Hub
+
+```bash
+# Бэкенд
+docker tag vpe02-flask:latest elenabel/python-test-app:latest
+
+# Фронтенд
+docker tag vpe02-frontend:latest elenabel/python-test-frontend:latest
+```
+
+### Шаг 3: Войдите в Docker Hub
+
+```bash
+docker login
+```
+
+Введите логин `elenabel` и пароль от Docker Hub.
+
+### Шаг 4: Запушьте образы
+
+```bash
+# Бэкенд
+docker push elenabel/python-test-app:latest
+
+# Фронтенд
+docker push elenabel/python-test-frontend:latest
+```
+
+### Шаг 5: Проверьте результат
+
+Откройте в браузере:
+- https://hub.docker.com/r/elenabel/python-test-app
+- https://hub.docker.com/r/elenabel/python-test-frontend
 ```
 
 ## Сборка образа (отдельно)
