@@ -4,13 +4,31 @@
 
 Готовые образы загружаются с Docker Hub:
 
+### Шаг 1: Запустите приложение
+
 ```bash
-# Запуск
+# Запуск (образы скачаются автоматически)
 docker-compose up
 
 # Запуск в фоновом режиме
 docker-compose up -d
+```
 
+Docker автоматически скачает образы `elenabel/python-test-app:latest` и `elenabel/python-test-frontend:latest` с Docker Hub.
+
+### Шаг 2: Проверьте, что контейнеры работают
+
+```bash
+# Список запущенных контейнеров
+docker-compose ps
+
+# Логи
+docker-compose logs -f
+```
+
+### Шаг 3: Остановка
+
+```bash
 # Остановка
 docker-compose down
 ```
